@@ -5,6 +5,7 @@ from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from search_utils import tokenize, matches_query
 
 # PART 1: APRIORI - ASSOCIATION RULE MINING
 print("\n========== APRIORI ==========\n")
@@ -53,8 +54,9 @@ print("\n========== PRODUCT SEARCH ==========\n")
 df = pd.read_csv("products.csv")
 df = df.dropna(subset=["description"]).copy()
 df["description"] = df["description"].astype(str)
-tfidf = TfidfVectorizer(stop_words="english")
-tfidf_matrix = tfidf.fit_transform(df["product_name"].fillna("").astype(str) + " " + df["description"])
+search_text = df["product_name"].fillna("").astype(str) + " " + df["description"]
+tfidf = TfidfVectorizer(analyzer=tokenize)
+tfidf_matrix = tfidf.fit_transform(search_text)
 query = input("\nEnter your product search query: ").strip()
 if not query:
     print("Please enter a search query.")
@@ -63,7 +65,7 @@ else:
     similarity_scores = cosine_similarity(query_vector, tfidf_matrix).flatten()
     search_results = df.copy()
     search_results["similarity_score"] = similarity_scores
-    search_results = search_results[search_results["similarity_score"] > 0]
+    search_results = search_results[(search_results["similarity_score"] > 0) & search_text.map(lambda text: matches_query(text, query))]
     search_results = search_results.sort_values(by="similarity_score", ascending=False)
     if search_results.empty:
         print("\nNo matching products found.")

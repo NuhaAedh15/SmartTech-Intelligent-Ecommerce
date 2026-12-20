@@ -4,6 +4,7 @@ import pandas as pd
 import requests
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from search_utils import tokenize, matches_query
 from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules
 
@@ -26,8 +27,9 @@ def load_table(table_name, fallback_csv=None):
 df_products = load_table("product", "products.csv")
 df_products = df_products.dropna(subset=["description"]).copy()
 df_products["description"] = df_products["description"].astype(str)
-tfidf = TfidfVectorizer(stop_words="english", preprocessor=lambda text: text.lower().replace("headphones", "headphone"))
-tfidf_matrix = tfidf.fit_transform(df_products["product_name"].fillna("").astype(str) + " " + df_products["description"])
+search_text = df_products["product_name"].fillna("").astype(str) + " " + df_products["description"]
+tfidf = TfidfVectorizer(analyzer=tokenize)
+tfidf_matrix = tfidf.fit_transform(search_text)
 
 def load_apriori_rules():
     if os.path.exists("Apriori_Rules.csv"):
@@ -79,7 +81,7 @@ def search():
     similarity_scores = cosine_similarity(query_vector, tfidf_matrix).flatten()
     results = df_products.copy()
     results["similarity_score"] = similarity_scores
-    results = results[results["similarity_score"] > 0].sort_values(
+    results = results[(results["similarity_score"] > 0) & search_text.map(lambda text: matches_query(text, query))].sort_values(
         by="similarity_score", ascending=False
     )
     return jsonify(records(results))

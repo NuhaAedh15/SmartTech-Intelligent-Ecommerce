@@ -257,8 +257,9 @@
   // 2. محرك البحث الذكي (TF-IDF & Cosine Similarity)
   // =========================================================
   const stopWords = new Set(["the","and","with","for","from","this","that","are","was","have","has","in","on","of","to","a","an"]);
+  const searchAliases = {"headphones":"headphone","earbuds":"headphone","earbud":"headphone","earphones":"headphone","earphone":"headphone","headsets":"headphone","headset":"headphone"};
   function tokenize(text) {
-    return (text || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 1 && !stopWords.has(w)).map(w => w === "headphones" ? "headphone" : w);
+    return (text || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 1 && !stopWords.has(w)).map(w => Object.hasOwn(searchAliases, w) ? searchAliases[w] : w);
   }
   // Browser TF-IDF + cosine similarity fallback when Flask is not running.
   function browserSearch(query, products) {
@@ -273,12 +274,15 @@
       if (norm) for (const [w, n] of v) v.set(w, n / norm);
       return v;
     }
-    const q = vector(tokenize(query));
+    const terms = [...new Set(tokenize(query))];
+    if (!terms.length) return [];
+    const q = vector(terms);
     return docs.map((doc, i) => {
       let score = 0;
       for (const [w, weight] of vector(doc)) score += weight * (q.get(w) || 0);
-      return {product: products[i], score};
-    }).filter(x => x.score > 0).sort((a,b) => b.score - a.score).map(x => x.product);
+      const words = new Set(doc);
+      return {product: products[i], score, matches: terms.every(word => words.has(word))};
+    }).filter(x => x.matches && x.score > 0).sort((a,b) => b.score - a.score).map(x => x.product);
   }
   const staticDemo = location.protocol === "file:" || location.hostname.endsWith(".github.io");
   let searchSequence = 0;
