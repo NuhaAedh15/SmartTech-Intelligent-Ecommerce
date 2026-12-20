@@ -1,0 +1,51 @@
+product_id,category_id,supplier_id,product_name,description,price,stock_quantity,rating,release_date,image_url,is_active
+1,6,1,Samsung Galaxy S25 256GB,"5G smartphone with 256GB storage, AMOLED display, high-resolution camera system, and all-day battery life.",3199.00,35,4.6,2025-02-07,,TRUE
+3,6,2,Apple iPhone 16 128GB,"5G smartphone with 128GB storage, OLED display, dual camera system, Face ID, and long battery life.",3299.00,42,4.7,2024-09-20,,TRUE
+4,6,3,Samsung Galaxy A56 5G 256GB,"Mid-range 5G smartphone with 256GB storage, AMOLED display, multi-lens camera, and fast charging.",1599.00,58,4.4,2025-03-10,,TRUE
+5,6,4,Google Pixel 9 128GB,"Android smartphone with 128GB storage, OLED display, AI-powered photography features, and 5G connectivity.",2799.00,18,4.5,2024-08-22,,TRUE
+6,6,5,Honor Magic7 Pro 512GB,"Premium 5G smartphone with 512GB storage, high-resolution camera, OLED display, and fast charging.",3999.00,21,4.6,2025-01-15,,TRUE
+7,7,1,Apple MacBook Air M4 13-inch,"Lightweight laptop with Apple M4 processor, 13-inch display, fast SSD storage, and long battery life.",4499.00,17,4.8,2025-03-12,,TRUE
+8,7,2,Lenovo IdeaPad Slim 5,"Portable laptop with Intel processor, 16GB RAM, 512GB SSD, full HD display, and Wi-Fi connectivity.",2899.00,26,4.4,2024-06-15,,TRUE
+9,7,6,HP Pavilion 15 Laptop,"Everyday laptop with Intel processor, 16GB memory, 512GB SSD, full HD screen, and backlit keyboard.",2699.00,31,4.3,2024-05-20,,TRUE
+10,7,7,ASUS TUF Gaming A15,"Gaming laptop with dedicated graphics, high-refresh-rate display, 16GB RAM, SSD storage, and cooling system.",4199.00,14,4.6,2024-07-11,,TRUE
+11,8,3,Sony WH-1000XM5 Headphones,"Wireless over-ear headphones with active noise cancellation, high-quality audio, microphone, and long battery life.",1299.00,37,4.8,2022-05-20,,TRUE
+12,8,8,Apple AirPods Pro 2,"Wireless earbuds with active noise cancellation, transparency mode, spatial audio, and charging case.",949.00,64,4.7,2023-09-22,,TRUE
+13,8,5,JBL Flip 6 Bluetooth Speaker,"Portable wireless Bluetooth speaker with powerful sound, water resistance, and long battery performance.",449.00,53,4.5,2022-01-05,,TRUE
+14,8,9,Samsung Galaxy Buds3 Pro,"Wireless earbuds with active noise cancellation, high-quality sound, touch controls, and compact charging case.",799.00,39,4.4,2024-07-24,,TRUE
+15,9,4,Sony PlayStation 5 Slim,"Gaming console with high-speed SSD, 4K gaming support, ray tracing, and DualSense wireless controller.",2099.00,24,4.8,2023-11-10,,TRUE
+16,9,10,Xbox Series X 1TB,"High-performance gaming console with 1TB storage, 4K gaming, fast loading, and wireless controller.",2199.00,19,4.6,2020-11-10,,TRUE
+17,9,11,Nintendo Switch OLED,"Portable gaming console with OLED display, detachable controllers, multiplayer support, and docking station.",1399.00,33,4.7,2021-10-08,,TRUE
+18,9,12,Logitech G923 Racing Wheel,"Gaming racing wheel with force feedback, responsive pedals, realistic steering controls, and console compatibility.",1499.00,12,4.5,2020-08-05,,TRUE
+19,10,1,Logitech MX Master 3S Mouse,"Wireless ergonomic mouse with precision tracking, quiet clicks, customizable buttons, and USB-C charging.",399.00,72,4.7,2022-05-24,,TRUE
+20,10,2,Logitech MX Keys S Keyboard,"Wireless illuminated keyboard with quiet typing, smart backlighting, multi-device support, and USB-C charging.",449.00,46,4.6,2023-05-31,,TRUE
+21,10,13,Anker 737 Power Bank,"Portable high-capacity power bank with fast USB-C charging, digital battery display, and multiple charging ports.",549.00,41,4.6,2022-08-01,,TRUE
+22,10,14,Samsung T7 1TB Portable SSD,"Compact 1TB external solid-state drive with high-speed data transfer, USB-C connectivity, and durable design.",429.00,35,4.7,2020-05-01,,TRUE
+23,11,18,Philips Air Fryer 6.2L,"Digital air fryer with large cooking capacity, adjustable temperature, rapid hot air technology, and timer.",599.00,29,4.6,2024-02-10,,TRUE
+24,11,18,Dyson V8 Cordless Vacuum,"Cordless vacuum cleaner with powerful suction, multiple cleaning attachments, rechargeable battery, and lightweight design.",1499.00,16,4.5,2023-04-18,,TRUE
+25,11,15,Nespresso Vertuo Pop Coffee Machine,"Compact coffee machine with automatic capsule recognition, fast heating, and multiple coffee cup sizes.",549.00,25,4.4,2023-03-01,,TRUE
+26,12,18,NutriBullet Pro 900 Blender,"High-speed kitchen blender with powerful motor, extraction blades, portable cups, and easy cleaning.",399.00,34,4.5,2023-01-12,,TRUE
+27,12,7,Tefal Digital Kettle 1.7L,"Electric kettle with digital temperature control, rapid boiling, automatic shutoff, and large water capacity.",249.00,44,4.3,2024-01-20,,TRUE
+28,12,12,Kenwood Stand Mixer 5L,"Kitchen stand mixer with large bowl, variable speed control, dough hook, whisk, and mixing attachments.",899.00,15,4.6,2023-09-01,,TRUE
+29,13,18,Smart LED Floor Lamp,"Modern floor lamp with adjustable brightness, warm and cool lighting modes, remote control, and minimal design.",299.00,38,4.3,2024-03-15,,TRUE
+30,13,8,Digital Azan Wall Clock,"Digital wall clock with prayer time display, Hijri calendar, temperature display, and configurable daily alarms.",349.00,27,4.5,2024-01-01,,TRUE
+31,14,5,Philips Series 5000 Shaver,"Rechargeable electric shaver with flexible shaving heads, wet and dry operation, and precision trimming attachment.",399.00,31,4.4,2023-06-01,,TRUE
+32,14,15,Dyson Airwrap Multi-Styler,"Premium hair styling device with multiple attachments for curling, smoothing, shaping, and controlled airflow.",2399.00,13,4.7,2022-03-17,,TRUE
+33,14,17,Oral-B iO Electric Toothbrush,"Rechargeable electric toothbrush with pressure sensor, multiple cleaning modes, timer, and smart brushing features.",499.00,36,4.5,2023-05-12,,TRUE
+34,15,9,Ray-Ban Classic Sunglasses,"Classic sunglasses with UV-protection lenses, lightweight frame, comfortable fit, and everyday design.",599.00,22,4.5,2023-02-01,,TRUE
+35,15,12,Casio G-Shock Digital Watch,"Durable digital watch with shock resistance, water resistance, stopwatch, alarm, and LED illumination.",449.00,28,4.6,2023-08-01,,TRUE
+36,15,14,Leather RFID Wallet,"Compact leather wallet with RFID protection, multiple card slots, cash compartment, and durable stitching.",149.00,57,4.2,2024-02-01,,TRUE
+37,16,11,Samsonite Cabin Suitcase,"Lightweight cabin suitcase with durable shell, spinner wheels, combination lock, and organized interior compartments.",699.00,20,4.6,2023-04-05,,TRUE
+38,16,16,Universal Travel Adapter 65W,"International travel adapter with USB-C fast charging, USB ports, multiple plug standards, and compact design.",199.00,63,4.5,2024-06-01,,TRUE
+40,17,20,Fellowes Paper Shredder,"Office paper shredder with cross-cut security, automatic operation, waste bin, and multiple-sheet capacity.",499.00,18,4.3,2023-07-01,,TRUE
+41,17,20,Canon PIXMA Wireless Printer,"Wireless multifunction printer for documents and photos with scanning, copying, Wi-Fi, and mobile printing.",599.00,23,4.4,2024-03-01,,TRUE
+42,17,9,Ergonomic Office Chair,"Adjustable office chair with lumbar support, breathable backrest, padded seat, armrests, and height adjustment.",749.00,11,4.5,2024-01-15,,TRUE
+43,18,20,Casio Scientific Calculator,Scientific calculator for university and school use with multi-line display and advanced mathematical functions.,119.00,84,4.7,2023-09-01,,TRUE
+44,18,8,LED Study Desk Lamp,"Adjustable LED desk lamp with brightness levels, color temperature modes, touch controls, and USB charging port.",159.00,48,4.4,2024-02-15,,TRUE
+45,18,2,Laptop Backpack 15.6-inch,"Water-resistant student backpack with padded laptop compartment, organized storage, comfortable straps, and bottle pockets.",189.00,55,4.5,2024-05-01,,TRUE
+46,19,10,Adjustable Dumbbell Set 20kg,"Home fitness dumbbell set with adjustable weight plates, secure locking system, and compact storage design.",449.00,21,4.5,2023-11-01,,TRUE
+47,19,19,Foldable Home Treadmill,"Electric treadmill for home workouts with adjustable speed, digital fitness display, safety key, and foldable frame.",1899.00,9,4.3,2024-01-10,,TRUE
+48,19,17,Yoga Mat 8mm,"Non-slip exercise mat with cushioned surface for yoga, stretching, floor workouts, and home fitness sessions.",99.00,67,4.6,2024-04-01,,TRUE
+49,20,10,Adidas Training Duffel Bag,"Sports duffel bag with spacious main compartment, shoe storage, adjustable shoulder strap, and durable fabric.",229.00,39,4.5,2024-03-01,,TRUE
+50,20,19,Nike Stainless Steel Water Bottle,"Reusable sports water bottle with insulated stainless steel body, leak-resistant lid, and portable design.",139.00,61,4.4,2024-05-15,,TRUE
+51,20,17,Wilson Basketball Size 7,"Full-size basketball with durable outer surface, reliable grip, and design suitable for indoor and outdoor play.",169.00,32,4.5,2023-10-01,,TRUE
+52,20,16,Resistance Bands Set,"Portable resistance band set with multiple resistance levels for strength training, stretching, and home workouts.",89.00,73,4.4,2024-02-01,,TRUE
