@@ -42,3 +42,5 @@ PostgreSQL · Supabase · SQL · Python · Flask · pandas · scikit-learn · ml
 ## Project context
 
 Developed collaboratively as an academic project. This repository is a portfolio version with local illustrative assets and anonymized seed data, rather than a production storefront. The academic report is excluded to protect student information. Live database permissions and deployment have not been verified.
+
+The GitHub copy includes recreated local product illustrations and the sanitized SQL seed reassembled from the portfolio data. The Python code preserves the course algorithms, with JSON null handling for browser API responses. All example data is intended for a disposable demo database, not production use.
