@@ -27,7 +27,7 @@ df_products = load_table("product", "products.csv")
 df_products = df_products.dropna(subset=["description"]).copy()
 df_products["description"] = df_products["description"].astype(str)
 tfidf = TfidfVectorizer(stop_words="english", preprocessor=lambda text: text.lower().replace("headphones", "headphone"))
-tfidf_matrix = tfidf.fit_transform(df_products["description"])
+tfidf_matrix = tfidf.fit_transform(df_products["product_name"].fillna("").astype(str) + " " + df_products["description"])
 
 def load_apriori_rules():
     if os.path.exists("Apriori_Rules.csv"):
@@ -94,9 +94,9 @@ def recommend(product_id):
     for _, row in rules_df.iterrows():
         antecedents = [item.strip() for item in str(row["antecedents"]).split(",")]
         consequents = [item.strip() for item in str(row["consequents"]).split(",")]
-        if target_name in antecedents:
+        if antecedents == [target_name]:
             matched_names.update(consequents)
-    recs = df_products[df_products["product_name"].isin(matched_names)]
+    recs = df_products[df_products["product_name"].isin(matched_names) & (df_products["product_id"] != product_id)]
     return jsonify(records(recs))
 
 @app.route("/demo-data.js")

@@ -54,7 +54,7 @@ df = pd.read_csv("products.csv")
 df = df.dropna(subset=["description"]).copy()
 df["description"] = df["description"].astype(str)
 tfidf = TfidfVectorizer(stop_words="english")
-tfidf_matrix = tfidf.fit_transform(df["description"])
+tfidf_matrix = tfidf.fit_transform(df["product_name"].fillna("").astype(str) + " " + df["description"])
 query = input("\nEnter your product search query: ").strip()
 if not query:
     print("Please enter a search query.")

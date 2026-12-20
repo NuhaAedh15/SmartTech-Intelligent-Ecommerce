@@ -114,6 +114,9 @@
   font-size: 0.75rem; background: #fef3c7; color: #b45309;
   padding: 3px 8px; border-radius: 6px; font-weight: 700;
 }
+    .search-bar input { min-width: 0; }
+    @media (min-width: 1100px) { #bestSellersGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } #bestSellersGrid .card-body { padding: 12px; } #bestSellersGrid .card-actions button { font-size: 0.78rem; } }
+    @media (max-width: 600px) { header { padding: 12px 16px; } .search-bar { order: 3; flex-basis: 100%; max-width: none; } .search-bar button { padding: 10px; } .grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); } }
   </style>
 </head>
 <body>
@@ -121,7 +124,7 @@
 <header>
   <div class="logo">SmartTech Store · Demo</div>
   <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Smart search (e.g., wireless headphones with noise cancellation)..." />
+    <input type="text" id="searchInput" aria-label="Search products" placeholder="Smart search (e.g., wireless headphones with noise cancellation)..." />
     <button onclick="handleSearch()">Search</button>
     <button style="background:#475569;" onclick="resetFilters()">Reset</button>
   </div>
@@ -130,14 +133,14 @@
 
 <div class="filters">
   <div>
-    <label>Category: </label>
+    <label for="categoryFilter">Category: </label>
     <select id="categoryFilter" onchange="applyFilters()">
       <option value="all">All Categories</option>
     </select>
   </div>
   <div>
-    <label>Max Price (SAR): </label>
-    <input type="number" id="maxPriceFilter" placeholder="Any price" oninput="applyFilters()" />
+    <label for="maxPriceFilter">Max Price (SAR): </label>
+    <input type="number" id="maxPriceFilter" min="0" step="0.01" placeholder="Any price" oninput="applyFilters()" />
   </div>
   <div id="statusText" style="color: var(--muted); font-size: 0.9rem;">Loading products...</div>
 </div>
@@ -239,7 +242,7 @@
             <div class="card-desc">${shortDesc}</div>
             <div class="meta">
               <span class="price">${Number(p.price).toFixed(2)} SAR</span>
-              <span class="rating">★ ${p.rating || "4.5"}</span>
+              <span class="rating">★ ${p.rating ?? "Not rated"}</span>
             </div>
             <div class="card-actions">
               <button class="btn-outline" onclick="openProductDetails(${p.product_id})">Details</button>
@@ -259,7 +262,7 @@
   }
   // Browser TF-IDF + cosine similarity fallback when Flask is not running.
   function browserSearch(query, products) {
-    const docs = products.map(p => tokenize(p.description || ""));
+    const docs = products.map(p => tokenize(`${p.product_name || ""} ${p.description || ""}`));
     const df = new Map();
     docs.forEach(doc => new Set(doc).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
     function vector(words) {
@@ -277,6 +280,7 @@
       return {product: products[i], score};
     }).filter(x => x.score > 0).sort((a,b) => b.score - a.score).map(x => x.product);
   }
+  const staticDemo = location.protocol === "file:" || location.hostname.endsWith(".github.io");
   let searchSequence = 0;
   let rankedProducts = null;
   let searchMode = "";
@@ -286,7 +290,7 @@
     if (!query) { rankedProducts = null; searchMode = ""; return applyFilters(); }
     let results, mode;
     try {
-      if (location.protocol === "file:") throw new Error("Local file mode");
+      if (staticDemo) throw new Error("Standalone demo mode");
       const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
       if (!res.ok) throw new Error(`Search API: ${res.status}`);
       const data = await res.json();
@@ -334,18 +338,27 @@
 
   // 1. جلب توصيات "يُشترى معاً غالباً" من خوارزمية Apriori في بايثون
   let fbtProducts = [];
-  let recMode = "Apriori association rules";
+  let recMode = "Apriori association rules (Python)";
   try {
-    if (location.protocol === "file:") throw new Error("Local file mode");
+    if (staticDemo) throw new Error("Standalone demo mode");
     const recRes = await fetch(`/api/recommend/${productId}`);
     if (recRes.ok) {
       fbtProducts = await recRes.json();
     }
   } catch (err) {
-    console.error("Error fetching Apriori recommendations:", err);
+    if (!staticDemo) console.warn("Recommendation API unavailable:", err);
   }
 
-  // بديل تلقائي من نفس الفئة إذا لم تنطبق قاعدة Apriori على هذا المنتج
+  // Precomputed singleton association rules from sample baskets, for static hosting.
+  if (staticDemo) {
+    const rules = (DEMO.associationRules || {})[productId] || [];
+    fbtProducts = rules.slice(0, 3).map(rule => {
+      const item = allProducts.find(p => p.product_id === rule.product_id);
+      return item ? {...item, rule} : null;
+    }).filter(Boolean);
+    recMode = "Apriori association rules (sample orders)";
+  }
+  // Fall back to the same category only when no applicable rule exists.
   if (fbtProducts.length === 0) {
     recMode = "Same-category fallback";
     fbtProducts = allProducts.filter(
@@ -377,7 +390,8 @@
         ${fbtProducts.map(item => `
           <div class="rec-card">
             <strong>${item.product_name}</strong><br/>
-            <span style="color:var(--primary); font-weight:700;">${item.price} SAR</span>
+            <span style="color:var(--primary); font-weight:700;">${Number(item.price).toFixed(2)} SAR</span>
+            ${item.rule ? `<div style="margin-top:5px;color:var(--muted)">Confidence: ${(item.rule.confidence * 100).toFixed(1)}% · Lift: ${item.rule.lift.toFixed(2)}</div>` : ""}
           </div>
         `).join("")}
       </div>
@@ -389,7 +403,8 @@
         ${similarPrice.map(item => `
           <div class="rec-card">
             <strong>${item.product_name}</strong><br/>
-            <span style="color:var(--primary); font-weight:700;">${item.price} SAR</span>
+            <span style="color:var(--primary); font-weight:700;">${Number(item.price).toFixed(2)} SAR</span>
+            ${item.rule ? `<div style="margin-top:5px;color:var(--muted)">Confidence: ${(item.rule.confidence * 100).toFixed(1)}% · Lift: ${item.rule.lift.toFixed(2)}</div>` : ""}
           </div>
         `).join("")}
       </div>
@@ -486,7 +501,7 @@ async function loadBestSellers() {
           <div class="card-title">${p.product_name}</div>
           <div class="meta" style="margin-top:auto;">
             <span class="price">${Number(p.price).toFixed(2)} SAR</span>
-            <span class="rating">★ ${p.rating || "4.5"}</span>
+            <span class="rating">★ ${p.rating ?? "Not rated"}</span>
           </div>
           <div class="card-actions">
             <button class="btn-outline" onclick="openProductDetails(${p.product_id})">Details</button>

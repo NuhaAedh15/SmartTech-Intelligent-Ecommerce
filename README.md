@@ -2,10 +2,12 @@
 
 A team-based Advanced Database course project that explores intelligent product retrieval, association rule mining, and relational query optimization through an interactive e-commerce prototype.
 
+**[Open the live SmartTech demo](https://nuhaaedh15.github.io/SmartTech-Intelligent-Ecommerce/)**
+
 ## Features
 
 - TF-IDF and cosine similarity product search (Python and browser fallback)
-- Apriori association rule mining using sample transactions (Python backend)
+- Apriori association rule mining using sample transactions (Python backend and precomputed single-product rules in the static demo)
 - Range, Top-N, price-based KNN, join and aggregation queries
 - B-tree indexing and execution-plan comparison with `EXPLAIN ANALYZE`
 - Logical partitioning experiment using `UNION ALL`
@@ -14,7 +16,7 @@ A team-based Advanced Database course project that explores intelligent product 
 
 ## Run the portfolio demo
 
-Open `index.html` in a browser. The catalogue uses 50 sample products and local SVG illustrations. Search and filters run locally. Best sellers and price-nearest alternatives are calculated from sample data. The standalone demo does not submit real orders or connect to a live database. Without the Python server, recommendations are explicitly labeled same-category fallback suggestions.
+Open `index.html` in a browser. The catalogue uses 50 sample products and local SVG illustrations. Search and filters run locally. Best sellers and price-nearest alternatives are calculated from sample data. The standalone demo does not submit real orders or connect to a live database. The static demo displays precomputed single-item association rules from the sample order baskets (minimum support 1.5%, confidence 25%), including confidence and lift. When no rule applies, suggestions are explicitly labeled as same-category fallback. The hosted website runs without Flask or a live database.
 
 ## Run the Python backend
 
@@ -41,6 +43,6 @@ PostgreSQL · Supabase · SQL · Python · Flask · pandas · scikit-learn · ml
 
 ## Project context
 
-Developed collaboratively as an academic project. This repository is a portfolio version with local illustrative assets and anonymized seed data, rather than a production storefront. The academic report is excluded to protect student information. Live database permissions and deployment have not been verified.
+Developed collaboratively as an academic project. This repository is a portfolio version with local illustrative assets and anonymized seed data, rather than a production storefront. The academic report is excluded to protect student information. The static GitHub Pages homepage has been confirmed to load. Live Supabase permissions and backend deployment have not been verified.
 
 The GitHub copy includes recreated local product illustrations and the sanitized SQL seed reassembled from the portfolio data. The Python code preserves the course algorithms, with JSON null handling for browser API responses. All example data is intended for a disposable demo database, not production use.
